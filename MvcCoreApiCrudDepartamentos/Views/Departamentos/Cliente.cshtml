@@ -1,0 +1,79 @@
+﻿@section Scripts {
+    <script src="~/js/serviceapidepartamentos.js"></script>
+    <script>
+        $(document).ready(function() {
+            loadDepartamentos();
+
+            $("#botondelete").click(function() {
+                let id = $("#cajaid").val();
+                deleteDepartamentoAsync(id, function() {
+                    loadDepartamentos();
+                })
+            })
+
+            $("#botonupdate").click(function() {
+                let id = parseInt($("#cajaid").val());
+                let nombre = $("#cajanombre").val();
+                let localidad = $("#cajalocalidad").val();
+                updateDepartamentoAsync(id, nombre, localidad, function() {
+                    loadDepartamentos();
+                })
+            })
+
+            $("#botoninsert").click(function() {
+                let id = parseInt($("#cajaid").val());
+                let nombre = $("#cajanombre").val();
+                let localidad = $("#cajalocalidad").val();
+                createDepartamentoAsync(id, nombre, localidad, function() {
+                    loadDepartamentos();
+                })                
+            })
+        })
+
+        function loadDepartamentos() {
+            getDepartamentosAsync(function(data){
+                var html = "";
+                $.each(data, function (index, dept) {
+                       html += "<tr>";
+                       html += "<td>" + dept.idDepartamento + "</td>";
+                       html += "<td>" + dept.nombre + "</td>";
+                       html += "<td>" + dept.localidad + "</td>";
+                       html += "</tr>";
+                })
+                $("#tabladepartamentos tbody").html(html);
+            })
+        }
+    </script>
+}
+
+
+<h1>Api Departamentos Client</h1>
+
+<form>
+    <label>Id departamento</label>
+    <input type="text" id="cajaid" class="form-control"/>
+    <label>Nombre</label>
+    <input type="text" id="cajanombre" class="form-control"/>
+    <label>Localidad</label>
+    <input type="text" id="cajalocalidad" class="form-control"/>
+    <button type="button" id="botoninsert" class="btn btn-success">
+        Insertar
+    </button>
+    <button type="button" id="botonupdate" class="btn btn-warning">
+        Update
+    </button>
+    <button type="button" id="botondelete" class="btn btn-danger">
+        Delete
+    </button>
+</form>
+<hr/>
+<table class="table table-active" id="tabladepartamentos">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Localidad</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
